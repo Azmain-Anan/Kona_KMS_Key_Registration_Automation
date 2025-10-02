@@ -6,7 +6,7 @@ import { expect } from '@playwright/test';
 export async function login(page) {
   const loginPage = new LoginPage(page);
 
-//   await page.goto('https://kms-qa.konasl.net/');
+
   await page.goto(credentials.baseURL);
   await loginPage.idInput.fill(credentials.username);
   await loginPage.passwordInput.fill(credentials.password);
