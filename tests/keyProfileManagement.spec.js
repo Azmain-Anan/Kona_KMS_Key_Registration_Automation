@@ -1,7 +1,7 @@
 // tests/login.spec.js
 import { test } from '@playwright/test';
 import { login } from '../common/commonFunction.js';
-import { sdKey } from '../common/keyFunction.js';
+import { sdKey,transportKey,appKey,pairKey } from '../common/keyFunction.js';
 import { readExcelData } from '../excelHandler/readExcel.js';
 
 test('Login and create multiple SD Keys from Excel', async ({ page }) => {
@@ -19,6 +19,47 @@ test('Login and create multiple SD Keys from Excel', async ({ page }) => {
       profileName: row.ProfileName,
       description: row.Description
     });
+  }
+
+  //Transport key
+    // Read data
+  const data1 = readExcelData('./testData/KeyInfo.xlsx', 'Transport Key');
+
+  // Loop through each row
+  for (const row of data1) {
+    await transportKey(page, {
+      keyIndex: row.KeyIndex,
+      profileName: row.ProfileName,
+      description: row.Description
+    });
+  }
+
+  //Application Key
+    // Step 2: Read Excel
+  const data2 = readExcelData('./testData/KeyInfo.xlsx', 'Application Key');
+
+  // Step 3: Loop through rows and register keys
+  for (const row of data2) {
+    await appKey(page, {
+      profileName: row.ProfileName,
+      description: row.Description
+    });
+  }
+
+  //Issuer Public Key Private Key
+  // Step 2: Read Excel
+  const data3 = readExcelData('./testData/KeyInfo.xlsx', 'Pair Key');
+
+ 
+  // Step 3: Register Pair Key with Excel values
+  for (const row of data3) {
+    await pairKey(page, {
+      keyIndex: row.KeyIndex,
+      privateName: row.PrivateName,
+      privateDesc: row.PrivateDescription,
+      publicName: row.PublicName,
+      publicDesc: row.PublicDescription
+   });
   }
 });
 

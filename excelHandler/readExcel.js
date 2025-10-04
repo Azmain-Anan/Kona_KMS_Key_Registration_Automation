@@ -6,3 +6,4 @@ export function readExcelData(filePath, sheetName) {
   const worksheet = workbook.Sheets[sheetName];
   return XLSX.utils.sheet_to_json(worksheet);  // Converts rows into array of objects
 }
+

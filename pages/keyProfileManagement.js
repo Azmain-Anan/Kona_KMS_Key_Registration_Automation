@@ -25,5 +25,26 @@ export class KeyProfileManagementPage {
     // Success message and OK button
     this.successMessage = page.getByLabel('Success').getByRole('paragraph');
     this.okButton = page.getByRole('button', { name: 'OK' });
+
+
+
+    //Transport Key 
+    this.searchName = page.locator('#searchName');
+    this.searchButton = page.getByRole('link', { name: '' });
+    this.companyGrid = page.getByRole('gridcell', { name: 'MY_COM_01' });
+    this.keyRoleCode = page.locator('#keyRoleCode');
+    this.numberOnly = page.getByRole('textbox', { name: 'number only' });
+    this.keySize = page.locator('#keySize');
+    this.keyProfileName = page.getByRole('row', { name: 'Profile ID' }).locator('#keyProfileName');
+    this.description = page.getByRole('row', { name: 'Profile Version 1.0.0' }).locator('#description');
+
+
+    //Issuer Public and Private Key
+    this.keyTypeCode = page.locator('#keyTypeCode');
+    this.keySize1 = page.locator('select[name="keySize1"]');
+    this.privateKeyProfileName = page.getByRole('cell', { name: ' Private Key Profile Profile' }).locator('#keyProfileName');
+    this.privateKeyDescription = page.getByRole('cell', { name: ' Private Key Profile Profile' }).locator('#description');
+    this.publicKeyProfileName = page.locator('#keyProfileName1');
+    this.publicKeyDescription = page.locator('#description1');
   }
 }

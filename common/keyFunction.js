@@ -39,3 +39,110 @@ export async function sdKey(page, { keyVersion, keyIdentifier, profileName, desc
   // Step 10: Click OK
   await keyProfilePage.okButton.click();
 }
+
+
+
+//transport Key
+export async function transportKey(page, { keyIndex, profileName, description }) {
+  const [page1] = await Promise.all([
+    page.context().waitForEvent('page'), // wait for new popup
+    page.getByRole('link', { name: ' Register' }).click()
+  ]);
+
+  const keyPage = new KeyProfileManagementPage(page1);
+
+  // Verify heading
+  await expect(keyPage.registerHeading).toBeVisible();
+
+  // Search and select company (hardcoded here, but can also come from Excel if needed)
+  await keyPage.searchName.fill('MY_COM');
+  await keyPage.searchButton.click();
+  await keyPage.companyGrid.dblclick();
+
+  // Fill form with dynamic data
+  await keyPage.keyRoleCode.selectOption('Transport Key');
+  await keyPage.numberOnly.fill(keyIndex.toString());  // from Excel
+  await keyPage.keySize.selectOption('128');
+  await keyPage.keyProfileName.fill(profileName);      // from Excel
+  await keyPage.description.fill(description);         // from Excel
+
+  // Save
+  await keyPage.saveButton.click();
+
+  // Verify success
+  await expect(keyPage.successMessage).toContainText('Key profile successfully created.');
+  await keyPage.okButton.click();
+}
+
+
+//Application Key
+export async function appKey(page, { profileName, description }) {
+  // wait for popup page after clicking Register
+  const [page1] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.getByRole('link', { name: ' Register' }).click()
+  ]);
+
+  const keyPage = new KeyProfileManagementPage(page1);
+
+  // Verify heading
+  await expect(keyPage.registerHeading).toBeVisible();
+
+  // Search and select company
+  await keyPage.searchName.fill('MY_COM');
+  await keyPage.searchButton.click();
+  await keyPage.companyGrid.dblclick();
+
+  // Fill form with dynamic values
+  await keyPage.keyRoleCode.selectOption('Application Key');
+  await keyPage.keySize.selectOption('128');
+  await keyPage.keyProfileName.fill(profileName);   // from Excel
+  await keyPage.description.fill(description);      // from Excel
+
+  // Save
+  await keyPage.saveButton.click();
+
+  // Verify success
+  await expect(keyPage.successMessage).toContainText('Key profile successfully created.');
+  await keyPage.okButton.click();
+}
+
+//Issuer Public and Private key
+export async function pairKey(page, { keyIndex, privateName, privateDesc, publicName, publicDesc }) {
+  // Wait for popup after clicking Register
+  const [page1] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.getByRole('link', { name: ' Register' }).click()
+  ]);
+
+  const keyPage = new KeyProfileManagementPage(page1);
+
+  // Verify heading
+  await expect(keyPage.registerHeading).toBeVisible();
+
+  // Search and select company
+  await keyPage.searchName.fill('MY_COm');
+  await keyPage.searchButton.click();
+  await keyPage.companyGrid.dblclick();
+
+  // Fill Pair Key form
+  await keyPage.keyTypeCode.selectOption('PAIRKEY');
+  await keyPage.numberOnly.fill(keyIndex);
+  await keyPage.keySize.selectOption('1408');
+  await keyPage.keySize1.selectOption('1408');
+
+  // Private Key
+  await keyPage.privateKeyProfileName.fill(privateName);
+  await keyPage.privateKeyDescription.fill(privateDesc);
+
+  // Public Key
+  await keyPage.publicKeyProfileName.fill(publicName);
+  await keyPage.publicKeyDescription.fill(publicDesc);
+
+  // Save
+  await keyPage.saveButton.click();
+
+  // Verify success
+  await expect(keyPage.successMessage).toContainText('Key profile successfully created.');
+  await keyPage.okButton.click();
+}
