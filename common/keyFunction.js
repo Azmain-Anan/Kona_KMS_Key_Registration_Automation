@@ -41,7 +41,6 @@ export async function sdKey(page, { keyVersion, keyIdentifier, profileName, desc
 }
 
 
-
 //transport Key
 export async function transportKey(page, { keyIndex, profileName, description }) {
   const [page1] = await Promise.all([
@@ -145,4 +144,39 @@ export async function pairKey(page, { keyIndex, privateName, privateDesc, public
   // Verify success
   await expect(keyPage.successMessage).toContainText('Key profile successfully created.');
   await keyPage.okButton.click();
+}
+
+
+//Set value function
+export async function setValue(page, { companyName, profileName, keyValue }) {
+  const keyPage = new KeyProfileManagementPage(page);
+
+  // Search company
+  await keyPage.companyName.fill(companyName);
+  await keyPage.moreButton.click();
+//   await keyPage.keyProfileName.fill(profileName);
+  await keyPage.keyProfileNm.fill(profileName);
+  await keyPage.searchBtn.click();
+
+//   await expect(keyPage.companyGridCell).toBeVisible();
+
+  // Open popup
+  const [page1] = await Promise.all([
+    page.waitForEvent('popup'),
+    keyPage.companyRow.getByRole('img').click()
+  ]);
+
+  const popup = new KeyProfileManagementPage(page1);
+  await expect(popup.popupHeading).toBeVisible();
+
+  // Set Key Value
+  await popup.keyValueInput.fill(keyValue);
+  await popup.saveBtn.click();
+
+  await expect(popup.successMssg).toContainText('Key value successfully created.');
+  await popup.okBtn.click();
+  await popup.closeButton.click();
+
+  await keyPage.searchClearButton.click();
+  await page.goto('https://kms-qa.konasl.net/KeyProfile/search.do');
 }

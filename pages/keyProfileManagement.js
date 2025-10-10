@@ -46,5 +46,26 @@ export class KeyProfileManagementPage {
     this.privateKeyDescription = page.getByRole('cell', { name: ' Private Key Profile Profile' }).locator('#description');
     this.publicKeyProfileName = page.locator('#keyProfileName1');
     this.publicKeyDescription = page.locator('#description1');
+
+
+    //Set Value locators
+        // Search form
+    this.companyName = page.locator('#companyName');
+    this.moreButton = page.getByText('More');
+    this.keyProfileNm = page.locator('#keyProfileName');
+    this.searchBtn = page.getByRole('link', { name: ' Search' });
+    this.searchClearButton = page.getByRole('link', { name: ' Search Clear' });
+
+    // Grid
+    this.companyRow = page.getByRole('row', { name: 'MY_COM_01 2050111009' });
+    // this.companyGridCell = page.getByRole('gridcell', { name: 'MK-SMC' });
+
+    // Popup
+    this.popupHeading = page.getByRole('heading', { name: 'Set Key Value' });
+    this.keyValueInput = page.locator('#thalesKeyValue');
+    this.saveBtn = page.getByRole('link', { name: ' Save' });
+    this.successMssg = page.getByLabel('Success').getByRole('paragraph');
+    this.okBtn = page.getByRole('button', { name: 'OK' });
+    this.closeButton = page.getByRole('link', { name: ' Close' });
   }
 }

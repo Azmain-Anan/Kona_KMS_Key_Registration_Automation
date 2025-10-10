@@ -1,7 +1,7 @@
 // tests/login.spec.js
 import { test } from '@playwright/test';
 import { login } from '../common/commonFunction.js';
-import { sdKey,transportKey,appKey,pairKey } from '../common/keyFunction.js';
+import { sdKey,transportKey,appKey,pairKey,setValue} from '../common/keyFunction.js';
 import { readExcelData } from '../excelHandler/readExcel.js';
 
 test('Login and create multiple SD Keys from Excel', async ({ page }) => {
@@ -60,6 +60,23 @@ test('Login and create multiple SD Keys from Excel', async ({ page }) => {
       publicName: row.PublicName,
       publicDesc: row.PublicDescription
    });
+  }
+
+
+  //Key value set
+   // Step 2: Load data from Excel
+  const data4 = readExcelData('./testData/KeyInfo.xlsx', 'Set Value');
+
+  // Step 3: Loop through rows (14 rows = 14 keys)
+  for (const row of data4) {
+    const { ProfileName, KeyValue } = row;
+    console.log(`Setting value for profile: ${ProfileName}`);
+
+    await setValue(page, {
+      companyName: 'MY_COM_01', // or take from Excel too if needed
+      profileName: ProfileName,
+      keyValue: KeyValue
+    });
   }
 });
 
