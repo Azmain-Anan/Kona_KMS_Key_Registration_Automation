@@ -29,9 +29,9 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Add slow motion delay for debugging */
-    launchOptions: {
-      slowMo: 1000,   // 👈 1000ms delay after each action
-    },
+    // launchOptions: {
+    //   slowMo: 1000,   // 👈 1000ms delay after each action
+    // },
 
     /* Collect trace when retrying the failed test. */
     trace: 'on-first-retry',

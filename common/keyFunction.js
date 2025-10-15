@@ -154,11 +154,8 @@ export async function setValue(page, { companyName, profileName, keyValue }) {
   // Search company
   await keyPage.companyName.fill(companyName);
   await keyPage.moreButton.click();
-//   await keyPage.keyProfileName.fill(profileName);
   await keyPage.keyProfileNm.fill(profileName);
   await keyPage.searchBtn.click();
-
-//   await expect(keyPage.companyGridCell).toBeVisible();
 
   // Open popup
   const [page1] = await Promise.all([
@@ -176,6 +173,43 @@ export async function setValue(page, { companyName, profileName, keyValue }) {
   await expect(popup.successMssg).toContainText('Key value successfully created.');
   await popup.okBtn.click();
   await popup.closeButton.click();
+
+  await keyPage.searchClearButton.click();
+  await page.goto('https://kms-qa.konasl.net/KeyProfile/search.do');
+}
+
+
+//SET PAIR KEY✅
+export async function setPairValue(page, { companyName, profileName, PublicKey, KeyLength, PrivateKey}) {
+  const keyPage = new KeyProfileManagementPage(page);
+
+  // Search company
+  await keyPage.companyName.fill(companyName);
+  await keyPage.moreButton.click();
+//   await keyPage.keyProfileName.fill(profileName);
+  await keyPage.keyProfileNm.fill(profileName);
+  await keyPage.searchBtn.click();
+
+  // Open popup
+  const [page1] = await Promise.all([
+    page.waitForEvent('popup'),
+    keyPage.imgRow.click()
+  ]);
+
+  const popup = new KeyProfileManagementPage(page1);
+  await expect(popup.popupHeading).toBeVisible();
+
+   // Fill data from Excel
+    await popup.publicKeyValue.fill(PublicKey);
+    await popup.publicKeyLength.fill(KeyLength);
+    await popup.privateKeyValue.fill(PrivateKey);
+
+
+  await popup.saveBtn.click();
+
+  await expect(popup.successMssg).toContainText('Key value successfully created.');
+  await popup.okBtn.click();
+//   await popup.closeButton.click();
 
   await keyPage.searchClearButton.click();
   await page.goto('https://kms-qa.konasl.net/KeyProfile/search.do');

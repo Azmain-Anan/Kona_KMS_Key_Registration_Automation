@@ -58,7 +58,7 @@ export class KeyProfileManagementPage {
 
     // Grid
     this.companyRow = page.getByRole('row', { name: 'MY_COM_01 2050111009' });
-    // this.companyGridCell = page.getByRole('gridcell', { name: 'MK-SMC' });
+    
 
     // Popup
     this.popupHeading = page.getByRole('heading', { name: 'Set Key Value' });
@@ -67,5 +67,13 @@ export class KeyProfileManagementPage {
     this.successMssg = page.getByLabel('Success').getByRole('paragraph');
     this.okBtn = page.getByRole('button', { name: 'OK' });
     this.closeButton = page.getByRole('link', { name: ' Close' });
+
+
+    //SET PAIR VALUE
+    this.publicKeyValue = page.getByRole('textbox', { name: 'HSM returned public key value' });
+    this.publicKeyLength = page.getByRole('textbox', { name: 'HSM returned key length e.g.' });
+    this.privateKeyValue = page.getByRole('textbox', { name: 'HSM returned private key value' });
+    this.imgRow = page.getByRole('row', { name: 'MY_COM_01 2050111009' }).locator('img');
+    
   }
 }
